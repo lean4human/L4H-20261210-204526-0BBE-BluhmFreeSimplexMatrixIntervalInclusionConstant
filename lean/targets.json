@@ -24,6 +24,30 @@
           "value": "猜想给出该自由多面体在所有有限矩阵层上的最优包含常数。它指定一对二阶矩阵元组达到该值，因此继续增大搜索矩阵的尺寸也不会提高最优值。"
         }
       },
+      "review": {
+        "boundary_cases": "The introduction includes k=1. The printed labels 2 and k+1 then coincide. The frozen source uses the matrix square with the diagonal sign and flip as its two coordinates and scales the dual pair by the reciprocal square root of two.",
+        "correspondence": {
+          "conclusion": "Every feasible tensor sum is bounded above in the positive semidefinite order by the proposed scalar times the identity. The specified order-two matrices are feasible and have a nonzero eigenvector with that eigenvalue.",
+          "correspondence": "Option (Fin k) gives the k simplex coordinates and one interval coordinate. The vertex index gives the all-ones vertex or a single replaced entry. Each tensor entry uses exactly the matching coordinates of the two factors.",
+          "definitions": "Definition 2.4 and Eq. (31) give the primal diagonal blocks. Proposition 2.12(1) and Eqs. (33)–(34) give the scalar-vertex tests for the dual. The tensor sum pairs the matching coordinates of the two tuples.",
+          "hypotheses": "The positive integer k determines the number of simplex coordinates. The two tuples have independent positive finite sizes and real symmetric entries. Each tuple satisfies its own pencil inequalities.",
+          "reviewer": "site-review-Ss0k729yxmUr-DJURQ_Ch_ywwRU2jAkadC-OfuJBVUA",
+          "scope": "The target formalizes the positive direction of Conjecture 5.2 for the fixed pencil. Conjecture 6.6 concerns the related compatibility formulation with a prescribed POVM pair. The real level-two theorem, the Appendix A.1 certificate and the four-qubit compatibility result apply to their own ranges.",
+          "source_statement": "Conjecture 5.2, page 31, asserts that the maximum in Eq. (35) equals the displayed value and is attained by the displayed matrix pair. The preceding paragraph explicitly removes the restriction to level two."
+        },
+        "dependencies": "The correspondence uses the scalar vertex description, the spectral characterization of the positive semidefinite order, and the entry formula of the Kronecker product. The frozen file imports Mathlib and states the obligations without a proof.",
+        "domains": "Finite real symmetric matrices have independently positive orders. If the all-level statement is read over complex Hermitian matrices, the real-coefficient pencils preserve feasibility under realification and the original tensor sum occurs as a reducing block after complexifying the realifications.",
+        "evidence": {
+          "audit_sha256": "891d161843ee6382d2eca39efdef69aeaa25d64edd4358b65ea06c761fc45280",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f24e6bc45161f500522ce92042f033fb7e543621b4b409457b172845f68d0872"
+        },
+        "nonvacuity": "The zero tuples are feasible at every positive size because the monic pencils evaluate to identity. The target additionally requires feasibility of the specified order-two matrices and an eigenvector distinct from zero.",
+        "preparer": "site-publication-69d881f6da3a4602613fd3c9f608ddb605fa9cfe",
+        "reviewer": "site-review-Ss0k729yxmUr-DJURQ_Ch_ywwRU2jAkadC-OfuJBVUA",
+        "source_sha256": "3dab1b45c564a1b852209abafff588d4960d423682b9bf9aec433d189c1af1f0",
+        "target_digest": "57d957d83bd84646da344856af962c645c118cf7d6566cce3f1c3e9f87b1dbf5"
+      },
       "source": {
         "authors": [
           "Andreas Bluhm",
@@ -38,7 +62,7 @@
         "revision": "69d881f6da3a4602613fd3c9f608ddb605fa9cfe",
         "sha256": "3dab1b45c564a1b852209abafff588d4960d423682b9bf9aec433d189c1af1f0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "57d957d83bd84646da344856af962c645c118cf7d6566cce3f1c3e9f87b1dbf5"
     }
   }
