@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-204526-0BBE-BluhmFreeSimplexMatrixIntervalInclusionConstant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following equality hold for every integer $k\\ge1$,\n$$\n\\max_{\\substack{n,m\\ge1,\\ X\\in D_{A(k)}(n)\\\\Y\\in D_{A(k)}^\\square(m)}}\n\\lambda_{\\max}\\!\\left(\\sum_{i=1}^{k+1}X_i\\otimes Y_i\\right)\n=\\gamma(k):=\\frac{2k}{k-1+\\sqrt{k+1}},\n$$\nwith the maximum attained at $n=m=2$ by the matrix pair below? Here $\\lambda_{\\max}$ is the largest eigenvalue and $\\otimes$ is the Kronecker product. The two levels $n$ and $m$ range independently over positive integers.\n\nFor $k\\ge2$, the pair specified in Conjecture 5.2 has\n$$\nX_1=\\begin{pmatrix}1&0\\\\0&-k\\end{pmatrix},\\qquad\nX_2=\\begin{pmatrix}-k&0\\\\0&1\\end{pmatrix},\\qquad\nX_{k+1}=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}.\n$$\nSet $t=\\sqrt{k+1}$, $a=(1+t)/(k+1+2t)$, $b=-1/(k+1+2t)$, and $c=k/(k-1+t)$. The dual tuple is given by\n$$\nY_1=\\begin{pmatrix}a&0\\\\0&b\\end{pmatrix},\\qquad\nY_2=\\begin{pmatrix}b&0\\\\0&a\\end{pmatrix},\\qquad\nY_{k+1}=\\begin{pmatrix}0&c\\\\c&0\\end{pmatrix}.\n$$\nFor all other indices $j$, set $X_j=I_2$ and $Y_j=0$.\n\nFor $k=1$ the scalar base is a square. Its two-coordinate case has value $\\sqrt2$, attained by\n$$\nX_1=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\qquad\nX_2=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\qquad\nY_i=X_i/\\sqrt2\\quad(i=1,2).\n$$",
+          "title": "Bluhm et al.’s Conjecture 5.2 on the Free Simplex and Matrix Interval",
+          "value": "The conjecture gives a sharp inclusion bound across every finite matrix level for this free polytope. It specifies a two-by-two optimizer, so the proposed value would be independent of the sizes of the matrices searched."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge1$，是否都有\n$$\n\\max_{\\substack{n,m\\ge1,\\ X\\in D_{A(k)}(n)\\\\Y\\in D_{A(k)}^\\square(m)}}\n\\lambda_{\\max}\\!\\left(\\sum_{i=1}^{k+1}X_i\\otimes Y_i\\right)\n=\\gamma(k):=\\frac{2k}{k-1+\\sqrt{k+1}},\n$$\n并且最大值由下述 $n=m=2$ 的矩阵对达到？其中 $\\lambda_{\\max}$ 表示最大特征值，$\\otimes$ 表示 Kronecker 积。矩阵层数 $n$ 与 $m$ 各自遍历所有正整数。\n\n当 $k\\ge2$ 时，猜想 5.2 指定的矩阵对满足\n$$\nX_1=\\begin{pmatrix}1&0\\\\0&-k\\end{pmatrix},\\qquad\nX_2=\\begin{pmatrix}-k&0\\\\0&1\\end{pmatrix},\\qquad\nX_{k+1}=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}.\n$$\n令 $t=\\sqrt{k+1}$、$a=(1+t)/(k+1+2t)$、$b=-1/(k+1+2t)$、$c=k/(k-1+t)$。对偶元组的相应坐标为\n$$\nY_1=\\begin{pmatrix}a&0\\\\0&b\\end{pmatrix},\\qquad\nY_2=\\begin{pmatrix}b&0\\\\0&a\\end{pmatrix},\\qquad\nY_{k+1}=\\begin{pmatrix}0&c\\\\c&0\\end{pmatrix}.\n$$\n其余坐标取 $X_j=I_2$、$Y_j=0$。\n\n当 $k=1$ 时，标量层是正方形。此时只有两个坐标，最优值为 $\\sqrt2$，由下述矩阵对达到。\n$$\nX_1=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\qquad\nX_2=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\qquad\nY_i=X_i/\\sqrt2\\quad(i=1,2).\n$$",
+          "title": "Bluhm 等人关于自由单纯形与矩阵区间的猜想 5.2",
+          "value": "猜想给出该自由多面体在所有有限矩阵层上的最优包含常数。它指定一对二阶矩阵元组达到该值，因此继续增大搜索矩阵的尺寸也不会提高最优值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andreas Bluhm",
+          "Eric Evert",
+          "Igor Klep",
+          "Victor Magron",
+          "Ion Nechita"
+        ],
+        "locator": "arXiv:2512.17706v1, §5.1, p. 31, Conjecture 5.2 and Eq. (35). See p. 30, Eq. (31) and Theorem 5.1, and p. 12, Proposition 2.12.",
+        "path": "README.md",
+        "prior_credit": "Bluhm, Evert, Klep, Magron and Nechita posed Conjecture 5.2, proved the real level-two maximum in Theorem 5.1, and reported numerical evidence at higher levels on p. 32.",
+        "revision": "69d881f6da3a4602613fd3c9f608ddb605fa9cfe",
+        "sha256": "3dab1b45c564a1b852209abafff588d4960d423682b9bf9aec433d189c1af1f0"
+      },
+      "state": "preparing",
+      "target_digest": "57d957d83bd84646da344856af962c645c118cf7d6566cce3f1c3e9f87b1dbf5"
+    }
+  }
 }
