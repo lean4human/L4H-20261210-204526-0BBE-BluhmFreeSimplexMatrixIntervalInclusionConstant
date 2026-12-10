@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $k\\ge1$, let $D_{A(k)}(n)$ consist of the $(k+1)$-tuples $X$ of real symmetric $n\\times n$ matrices satisfying\n$$\nX_j\\preceq I_n\\ (1\\le j\\le k),\\qquad\n-\\sum_{j=1}^k X_j\\preceq I_n,\\qquad\n-I_n\\preceq X_{k+1}\\preceq I_n.\n$$\nThese are the blocks of the pencil in Eq. (31). The order $\\preceq$ is the positive semidefinite order, and $I_n$ is the identity matrix.",
+      "id": "primal-pencil",
+      "lean_fragment": "  let SquareMatrix (n : ℕ) : Type := Matrix (Fin n) (Fin n) ℝ\n\n  /- The simplex coordinates use 'some j' and the interval coordinate uses 'none'. -/\n  let MatrixTuple (k n : ℕ) : Type := Option (Fin k) → SquareMatrix n\n\n  let SymmetricTuple {k n : ℕ} (X : MatrixTuple k n) : Prop :=\n    ∀ i a b, X i a b = X i b a\n\n  /- The diagonal blocks of the defining pencil in Eq. (31). -/\n  let IsPrimal {k n : ℕ} (X : MatrixTuple k n) : Prop :=\n    SymmetricTuple X ∧\n      (∀ j : Fin k, (1 - X (some j)).PosSemidef) ∧\n      (1 + (Finset.sum (Finset.univ : Finset (Fin k)) (fun j => X (some j)))).PosSemidef ∧\n      (1 - X none).PosSemidef ∧\n      (1 + X none).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $V_k$ consist of $(1,\\ldots,1)$ and the $k$ vectors obtained by replacing one entry of $(1,\\ldots,1)$ with $-k$. The dual free polytope $D_{A(k)}^\\square(m)$ consists of the $(k+1)$-tuples $Y$ of real symmetric $m\\times m$ matrices such that, for every $v\\in V_k$ and $\\varepsilon\\in\\{-1,1\\}$,\n$$\n\\sum_{j=1}^k v_jY_j+\\varepsilon Y_{k+1}\\preceq I_m.\n$$",
+      "id": "dual-vertices",
+      "lean_fragment": "  /- A simplex vertex has all coordinates one, except for the optional coordinate at -k. -/\n  let vertexSum {k n : ℕ} (vertex : Option (Fin k))\n      (Y : MatrixTuple k n) : SquareMatrix n :=\n    Finset.sum (Finset.univ : Finset (Fin k)) fun j =>\n      (if vertex = some j then -(k : ℝ) else 1) • Y (some j)\n\n  /- The dual free polytope from Proposition 2.12 and Eqs. (33)–(34). -/\n  let IsDual {k n : ℕ} (Y : MatrixTuple k n) : Prop :=\n    SymmetricTuple Y ∧\n      ∀ vertex : Option (Fin k),\n        (1 - vertexSum vertex Y - Y none).PosSemidef ∧\n        (1 - vertexSum vertex Y + Y none).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following equality hold for every integer $k\\ge1$,\n$$\n\\max_{\\substack{n,m\\ge1,\\ X\\in D_{A(k)}(n)\\\\Y\\in D_{A(k)}^\\square(m)}}\n\\lambda_{\\max}\\!\\left(\\sum_{i=1}^{k+1}X_i\\otimes Y_i\\right)\n=\\gamma(k):=\\frac{2k}{k-1+\\sqrt{k+1}},\n$$\nwith the maximum attained at $n=m=2$ by the matrix pair below? Here $\\lambda_{\\max}$ is the largest eigenvalue and $\\otimes$ is the Kronecker product. The two levels $n$ and $m$ range independently over positive integers.",
+      "id": "tensor-objective",
+      "lean_fragment": "  let gamma (k : ℕ) : ℝ :=\n    2 * (k : ℝ) / ((k : ℝ) - 1 + Real.sqrt (1 + (k : ℝ)))\n\n  /- The sum of the coordinatewise Kronecker products. -/\n  let tensorSum {k n m : ℕ} (X : MatrixTuple k n) (Y : MatrixTuple k m) :\n      Matrix (Fin n × Fin m) (Fin n × Fin m) ℝ :=\n    fun a b =>\n      Finset.sum (Finset.univ : Finset (Option (Fin k))) fun i =>\n        X i a.1 b.1 * Y i a.2 b.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following equality hold for every integer $k\\ge1$,\n$$\n\\max_{\\substack{n,m\\ge1,\\ X\\in D_{A(k)}(n)\\\\Y\\in D_{A(k)}^\\square(m)}}\n\\lambda_{\\max}\\!\\left(\\sum_{i=1}^{k+1}X_i\\otimes Y_i\\right)\n=\\gamma(k):=\\frac{2k}{k-1+\\sqrt{k+1}},\n$$\nwith the maximum attained at $n=m=2$ by the matrix pair below? Here $\\lambda_{\\max}$ is the largest eigenvalue and $\\otimes$ is the Kronecker product. The two levels $n$ and $m$ range independently over positive integers.",
+      "id": "all-level-upper-bound",
+      "lean_fragment": "  ∀ k : ℕ, 1 ≤ k →\n    (∀ (n m : ℕ), 0 < n → 0 < m →\n      ∀ (X : MatrixTuple k n) (Y : MatrixTuple k m),\n        IsPrimal X → IsDual Y →\n          (gamma k • (1 : Matrix (Fin n × Fin m) (Fin n × Fin m) ℝ) -\n            tensorSum X Y).PosSemidef) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge2$, the pair specified in Conjecture 5.2 has\n$$\nX_1=\\begin{pmatrix}1&0\\\\0&-k\\end{pmatrix},\\qquad\nX_2=\\begin{pmatrix}-k&0\\\\0&1\\end{pmatrix},\\qquad\nX_{k+1}=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}.\n$$\nSet $t=\\sqrt{k+1}$, $a=(1+t)/(k+1+2t)$, $b=-1/(k+1+2t)$, and $c=k/(k-1+t)$. The dual tuple is given by\n$$\nY_1=\\begin{pmatrix}a&0\\\\0&b\\end{pmatrix},\\qquad\nY_2=\\begin{pmatrix}b&0\\\\0&a\\end{pmatrix},\\qquad\nY_{k+1}=\\begin{pmatrix}0&c\\\\c&0\\end{pmatrix}.\n$$\nFor all other indices $j$, set $X_j=I_2$ and $Y_j=0$.",
+      "id": "primal-optimizer",
+      "lean_fragment": "  let diagonal2 (a b : ℝ) : SquareMatrix 2 :=\n    Matrix.diagonal (fun i : Fin 2 => if i = 0 then a else b)\n\n  let offDiagonal2 (c : ℝ) : SquareMatrix 2 :=\n    fun i j => if i = j then 0 else c\n\n  let witnessX (k : ℕ) (index : Option (Fin k)) : SquareMatrix 2 :=\n    match index with\n    | none => offDiagonal2 1\n    | some j =>\n        if j.val = 0 then diagonal2 1 (-(k : ℝ))\n        else if j.val = 1 then diagonal2 (-(k : ℝ)) 1\n        else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $t=\\sqrt{k+1}$, $a=(1+t)/(k+1+2t)$, $b=-1/(k+1+2t)$, and $c=k/(k-1+t)$. The dual tuple is given by\n$$\nY_1=\\begin{pmatrix}a&0\\\\0&b\\end{pmatrix},\\qquad\nY_2=\\begin{pmatrix}b&0\\\\0&a\\end{pmatrix},\\qquad\nY_{k+1}=\\begin{pmatrix}0&c\\\\c&0\\end{pmatrix}.\n$$\nFor all other indices $j$, set $X_j=I_2$ and $Y_j=0$.",
+      "id": "dual-optimizer",
+      "lean_fragment": "  /- The printed optimizer for k ≥ 2 and the matrix-square optimizer for k = 1. -/\n  let witnessY (k : ℕ) (index : Option (Fin k)) : SquareMatrix 2 :=\n    match index with\n    | none => offDiagonal2 (gamma k / 2)\n    | some j =>\n        let root := Real.sqrt (1 + (k : ℝ))\n        let denominator := 1 + (k : ℝ) + 2 * root\n        let a := (1 + root) / denominator\n        let b := -(1 / denominator)\n        if k = 1 then diagonal2 (1 / root) (-(1 / root))\n        else if j.val = 0 then diagonal2 a b\n        else if j.val = 1 then diagonal2 b a\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k=1$ the scalar base is a square. Its two-coordinate case has value $\\sqrt2$, attained by\n$$\nX_1=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\qquad\nX_2=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\qquad\nY_i=X_i/\\sqrt2\\quad(i=1,2).\n$$",
+      "id": "matrix-square-boundary",
+      "lean_fragment": "  let diagonal2 (a b : ℝ) : SquareMatrix 2 :=\n    Matrix.diagonal (fun i : Fin 2 => if i = 0 then a else b)\n\n  let offDiagonal2 (c : ℝ) : SquareMatrix 2 :=\n    fun i j => if i = j then 0 else c\n\n  let witnessX (k : ℕ) (index : Option (Fin k)) : SquareMatrix 2 :=\n    match index with\n    | none => offDiagonal2 1\n    | some j =>\n        if j.val = 0 then diagonal2 1 (-(k : ℝ))\n        else if j.val = 1 then diagonal2 (-(k : ℝ)) 1\n        else 1\n\n  /- The printed optimizer for k ≥ 2 and the matrix-square optimizer for k = 1. -/\n  let witnessY (k : ℕ) (index : Option (Fin k)) : SquareMatrix 2 :=\n    match index with\n    | none => offDiagonal2 (gamma k / 2)\n    | some j =>\n        let root := Real.sqrt (1 + (k : ℝ))\n        let denominator := 1 + (k : ℝ) + 2 * root\n        let a := (1 + root) / denominator\n        let b := -(1 / denominator)\n        if k = 1 then diagonal2 (1 / root) (-(1 / root))\n        else if j.val = 0 then diagonal2 a b\n        else if j.val = 1 then diagonal2 b a\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following equality hold for every integer $k\\ge1$,\n$$\n\\max_{\\substack{n,m\\ge1,\\ X\\in D_{A(k)}(n)\\\\Y\\in D_{A(k)}^\\square(m)}}\n\\lambda_{\\max}\\!\\left(\\sum_{i=1}^{k+1}X_i\\otimes Y_i\\right)\n=\\gamma(k):=\\frac{2k}{k-1+\\sqrt{k+1}},\n$$\nwith the maximum attained at $n=m=2$ by the matrix pair below? Here $\\lambda_{\\max}$ is the largest eigenvalue and $\\otimes$ is the Kronecker product. The two levels $n$ and $m$ range independently over positive integers.",
+      "id": "level-two-attainment",
+      "lean_fragment": "    IsPrimal (witnessX k) ∧ IsDual (witnessY k) ∧\n    ∃ v : Fin 2 × Fin 2 → ℝ, v ≠ 0 ∧\n      Matrix.mulVec (tensorSum (witnessX k) (witnessY k)) v = (fun a => gamma k * v a)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-69d881f6da3a4602613fd3c9f608ddb605fa9cfe",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses a positive semidefinite upper bound over two independently quantified matrix sizes. It also requires feasibility of the prescribed size-two pair and a nonzero eigenvector at the proposed value, using the two-coordinate matrix square at the boundary.",
+      "credit": "Andreas Bluhm, Eric Evert, Igor Klep, Victor Magron and Ion Nechita proposed Conjecture 5.2 in arXiv:2512.17706v1 (2025). The same authors proved the real level-two result in Theorem 5.1 and reported higher-level numerical evidence on page 32.",
+      "motivation": "The paper computes the optimum for real matrices of size two and asks whether larger matrix levels can improve it. The free simplex times the matrix interval is a concrete setting in which to test this question.",
+      "statement": "Does the following equality hold for every integer $k\\ge1$,\n$$\n\\max_{\\substack{n,m\\ge1,\\ X\\in D_{A(k)}(n)\\\\Y\\in D_{A(k)}^\\square(m)}}\n\\lambda_{\\max}\\!\\left(\\sum_{i=1}^{k+1}X_i\\otimes Y_i\\right)\n=\\gamma(k):=\\frac{2k}{k-1+\\sqrt{k+1}},\n$$\nwith the maximum attained at $n=m=2$ by the matrix pair below? Here $\\lambda_{\\max}$ is the largest eigenvalue and $\\otimes$ is the Kronecker product. The two levels $n$ and $m$ range independently over positive integers.\n\nFor $k\\ge2$, the pair specified in Conjecture 5.2 has\n$$\nX_1=\\begin{pmatrix}1&0\\\\0&-k\\end{pmatrix},\\qquad\nX_2=\\begin{pmatrix}-k&0\\\\0&1\\end{pmatrix},\\qquad\nX_{k+1}=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}.\n$$\nSet $t=\\sqrt{k+1}$, $a=(1+t)/(k+1+2t)$, $b=-1/(k+1+2t)$, and $c=k/(k-1+t)$. The dual tuple is given by\n$$\nY_1=\\begin{pmatrix}a&0\\\\0&b\\end{pmatrix},\\qquad\nY_2=\\begin{pmatrix}b&0\\\\0&a\\end{pmatrix},\\qquad\nY_{k+1}=\\begin{pmatrix}0&c\\\\c&0\\end{pmatrix}.\n$$\nFor all other indices $j$, set $X_j=I_2$ and $Y_j=0$.\n\nFor $k=1$ the scalar base is a square. Its two-coordinate case has value $\\sqrt2$, attained by\n$$\nX_1=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\qquad\nX_2=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\qquad\nY_i=X_i/\\sqrt2\\quad(i=1,2).\n$$",
+      "title": "Bluhm et al.’s Conjecture 5.2 on the Free Simplex and Matrix Interval"
+    },
+    "zh": {
+      "contribution": "形式化对原始和对偶元组的矩阵阶数分别量化，用半正定序陈述全层上界。它还要求指定二阶矩阵对可行，并存在对应于猜想值的非零特征向量。边界采用只有两个坐标的矩阵正方形见证。",
+      "credit": "Andreas Bluhm、Eric Evert、Igor Klep、Victor Magron 和 Ion Nechita 在 2025 年的 arXiv:2512.17706v1 提出猜想 5.2。他们在定理 5.1 证明实数二阶情形，并在第 32 页报告更高层的数值证据。",
+      "motivation": "论文已算出实对称二阶矩阵的最优值，并询问更高矩阵层能否提高这个值。自由单纯形与矩阵区间的笛卡尔积给出了一个具体的全层优化问题。",
+      "statement": "对每个整数 $k\\ge1$，是否都有\n$$\n\\max_{\\substack{n,m\\ge1,\\ X\\in D_{A(k)}(n)\\\\Y\\in D_{A(k)}^\\square(m)}}\n\\lambda_{\\max}\\!\\left(\\sum_{i=1}^{k+1}X_i\\otimes Y_i\\right)\n=\\gamma(k):=\\frac{2k}{k-1+\\sqrt{k+1}},\n$$\n并且最大值由下述 $n=m=2$ 的矩阵对达到？其中 $\\lambda_{\\max}$ 表示最大特征值，$\\otimes$ 表示 Kronecker 积。矩阵层数 $n$ 与 $m$ 各自遍历所有正整数。\n\n当 $k\\ge2$ 时，猜想 5.2 指定的矩阵对满足\n$$\nX_1=\\begin{pmatrix}1&0\\\\0&-k\\end{pmatrix},\\qquad\nX_2=\\begin{pmatrix}-k&0\\\\0&1\\end{pmatrix},\\qquad\nX_{k+1}=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}.\n$$\n令 $t=\\sqrt{k+1}$、$a=(1+t)/(k+1+2t)$、$b=-1/(k+1+2t)$、$c=k/(k-1+t)$。对偶元组的相应坐标为\n$$\nY_1=\\begin{pmatrix}a&0\\\\0&b\\end{pmatrix},\\qquad\nY_2=\\begin{pmatrix}b&0\\\\0&a\\end{pmatrix},\\qquad\nY_{k+1}=\\begin{pmatrix}0&c\\\\c&0\\end{pmatrix}.\n$$\n其余坐标取 $X_j=I_2$、$Y_j=0$。\n\n当 $k=1$ 时，标量层是正方形。此时只有两个坐标，最优值为 $\\sqrt2$，由下述矩阵对达到。\n$$\nX_1=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\qquad\nX_2=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\qquad\nY_i=X_i/\\sqrt2\\quad(i=1,2).\n$$",
+      "title": "Bluhm 等人关于自由单纯形与矩阵区间的猜想 5.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-204526-0BBE-BluhmFreeSimplexMatrixIntervalInclusionConstant",
+  "review_scope": {
+    "boundary_cases": "The introduction includes k=1. The printed labels 2 and k+1 then coincide. The frozen source uses the matrix square with the diagonal sign and flip as its two coordinates and scales the dual pair by the reciprocal square root of two.",
+    "correspondence": {
+      "conclusion": "Every feasible tensor sum is bounded above in the positive semidefinite order by the proposed scalar times the identity. The specified order-two matrices are feasible and have a nonzero eigenvector with that eigenvalue.",
+      "correspondence": "Option (Fin k) gives the k simplex coordinates and one interval coordinate. The vertex index gives the all-ones vertex or a single replaced entry. Each tensor entry uses exactly the matching coordinates of the two factors.",
+      "definitions": "Definition 2.4 and Eq. (31) give the primal diagonal blocks. Proposition 2.12(1) and Eqs. (33)–(34) give the scalar-vertex tests for the dual. The tensor sum pairs the matching coordinates of the two tuples.",
+      "hypotheses": "The positive integer k determines the number of simplex coordinates. The two tuples have independent positive finite sizes and real symmetric entries. Each tuple satisfies its own pencil inequalities.",
+      "reviewer": "site-review-Ss0k729yxmUr-DJURQ_Ch_ywwRU2jAkadC-OfuJBVUA",
+      "scope": "The target formalizes the positive direction of Conjecture 5.2 for the fixed pencil. Conjecture 6.6 concerns the related compatibility formulation with a prescribed POVM pair. The real level-two theorem, the Appendix A.1 certificate and the four-qubit compatibility result apply to their own ranges.",
+      "source_statement": "Conjecture 5.2, page 31, asserts that the maximum in Eq. (35) equals the displayed value and is attained by the displayed matrix pair. The preceding paragraph explicitly removes the restriction to level two."
+    },
+    "dependencies": "The correspondence uses the scalar vertex description, the spectral characterization of the positive semidefinite order, and the entry formula of the Kronecker product. The frozen file imports Mathlib and states the obligations without a proof.",
+    "domains": "Finite real symmetric matrices have independently positive orders. If the all-level statement is read over complex Hermitian matrices, the real-coefficient pencils preserve feasibility under realification and the original tensor sum occurs as a reducing block after complexifying the realifications.",
+    "nonvacuity": "The zero tuples are feasible at every positive size because the monic pencils evaluate to identity. The target additionally requires feasibility of the specified order-two matrices and an eigenvector distinct from zero.",
+    "preparer": "site-publication-69d881f6da3a4602613fd3c9f608ddb605fa9cfe",
+    "reviewer": "site-review-Ss0k729yxmUr-DJURQ_Ch_ywwRU2jAkadC-OfuJBVUA",
+    "source_sha256": "3dab1b45c564a1b852209abafff588d4960d423682b9bf9aec433d189c1af1f0",
+    "target_digest": "57d957d83bd84646da344856af962c645c118cf7d6566cce3f1c3e9f87b1dbf5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andreas Bluhm",
+      "Eric Evert",
+      "Igor Klep",
+      "Victor Magron",
+      "Ion Nechita"
+    ],
+    "locator": "arXiv:2512.17706v1, §5.1, p. 31, Conjecture 5.2 and Eq. (35). See p. 30, Eq. (31) and Theorem 5.1, and p. 12, Proposition 2.12.",
+    "path": "README.md",
+    "prior_credit": "Bluhm, Evert, Klep, Magron and Nechita posed Conjecture 5.2, proved the real level-two maximum in Theorem 5.1, and reported numerical evidence at higher levels on p. 32.",
+    "revision": "69d881f6da3a4602613fd3c9f608ddb605fa9cfe",
+    "sha256": "3dab1b45c564a1b852209abafff588d4960d423682b9bf9aec433d189c1af1f0"
+  },
+  "source_digest": "3dab1b45c564a1b852209abafff588d4960d423682b9bf9aec433d189c1af1f0",
+  "sources": {
+    "README.md": {
+      "sha256": "3dab1b45c564a1b852209abafff588d4960d423682b9bf9aec433d189c1af1f0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Conjecture 5.2 of Bluhm, Evert, Klep, Magron and Nechita, arXiv:2512.17706v1. -/\ndef wishpool_target_prop : Prop :=\n  let SquareMatrix (n : ℕ) : Type := Matrix (Fin n) (Fin n) ℝ\n\n  /- The simplex coordinates use 'some j' and the interval coordinate uses 'none'. -/\n  let MatrixTuple (k n : ℕ) : Type := Option (Fin k) → SquareMatrix n\n\n  let SymmetricTuple {k n : ℕ} (X : MatrixTuple k n) : Prop :=\n    ∀ i a b, X i a b = X i b a\n\n  /- The diagonal blocks of the defining pencil in Eq. (31). -/\n  let IsPrimal {k n : ℕ} (X : MatrixTuple k n) : Prop :=\n    SymmetricTuple X ∧\n      (∀ j : Fin k, (1 - X (some j)).PosSemidef) ∧\n      (1 + (Finset.sum (Finset.univ : Finset (Fin k)) (fun j => X (some j)))).PosSemidef ∧\n      (1 - X none).PosSemidef ∧\n      (1 + X none).PosSemidef\n\n  /- A simplex vertex has all coordinates one, except for the optional coordinate at -k. -/\n  let vertexSum {k n : ℕ} (vertex : Option (Fin k))\n      (Y : MatrixTuple k n) : SquareMatrix n :=\n    Finset.sum (Finset.univ : Finset (Fin k)) fun j =>\n      (if vertex = some j then -(k : ℝ) else 1) • Y (some j)\n\n  /- The dual free polytope from Proposition 2.12 and Eqs. (33)–(34). -/\n  let IsDual {k n : ℕ} (Y : MatrixTuple k n) : Prop :=\n    SymmetricTuple Y ∧\n      ∀ vertex : Option (Fin k),\n        (1 - vertexSum vertex Y - Y none).PosSemidef ∧\n        (1 - vertexSum vertex Y + Y none).PosSemidef\n\n  let gamma (k : ℕ) : ℝ :=\n    2 * (k : ℝ) / ((k : ℝ) - 1 + Real.sqrt (1 + (k : ℝ)))\n\n  /- The sum of the coordinatewise Kronecker products. -/\n  let tensorSum {k n m : ℕ} (X : MatrixTuple k n) (Y : MatrixTuple k m) :\n      Matrix (Fin n × Fin m) (Fin n × Fin m) ℝ :=\n    fun a b =>\n      Finset.sum (Finset.univ : Finset (Option (Fin k))) fun i =>\n        X i a.1 b.1 * Y i a.2 b.2\n\n  let diagonal2 (a b : ℝ) : SquareMatrix 2 :=\n    Matrix.diagonal (fun i : Fin 2 => if i = 0 then a else b)\n\n  let offDiagonal2 (c : ℝ) : SquareMatrix 2 :=\n    fun i j => if i = j then 0 else c\n\n  let witnessX (k : ℕ) (index : Option (Fin k)) : SquareMatrix 2 :=\n    match index with\n    | none => offDiagonal2 1\n    | some j =>\n        if j.val = 0 then diagonal2 1 (-(k : ℝ))\n        else if j.val = 1 then diagonal2 (-(k : ℝ)) 1\n        else 1\n\n  /- The printed optimizer for k ≥ 2 and the matrix-square optimizer for k = 1. -/\n  let witnessY (k : ℕ) (index : Option (Fin k)) : SquareMatrix 2 :=\n    match index with\n    | none => offDiagonal2 (gamma k / 2)\n    | some j =>\n        let root := Real.sqrt (1 + (k : ℝ))\n        let denominator := 1 + (k : ℝ) + 2 * root\n        let a := (1 + root) / denominator\n        let b := -(1 / denominator)\n        if k = 1 then diagonal2 (1 / root) (-(1 / root))\n        else if j.val = 0 then diagonal2 a b\n        else if j.val = 1 then diagonal2 b a\n        else 0\n\n  ∀ k : ℕ, 1 ≤ k →\n    (∀ (n m : ℕ), 0 < n → 0 < m →\n      ∀ (X : MatrixTuple k n) (Y : MatrixTuple k m),\n        IsPrimal X → IsDual Y →\n          (gamma k • (1 : Matrix (Fin n × Fin m) (Fin n × Fin m) ℝ) -\n            tensorSum X Y).PosSemidef) ∧\n    IsPrimal (witnessX k) ∧ IsDual (witnessY k) ∧\n    ∃ v : Fin 2 × Fin 2 → ℝ, v ≠ 0 ∧\n      Matrix.mulVec (tensorSum (witnessX k) (witnessY k)) v = (fun a => gamma k * v a)\n",
+    "state": "preparing",
+    "target_digest": "57d957d83bd84646da344856af962c645c118cf7d6566cce3f1c3e9f87b1dbf5"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k=1 the two simplex inequalities bound a single symmetric contraction and the interval bounds a separate contraction.",
+      "clause": "primal-pencil",
+      "conclusion": "The conjunction of positive semidefinite blocks is membership in the fixed monic pencil of Eq. (31).",
+      "definitions": "Fin n indexes the rows and columns of an n by n real matrix, and SymmetricTuple imposes entrywise symmetry in every coordinate.",
+      "dependencies": "Definition 2.4 and the diagonal coefficients in Eq. (31) give these blocks directly from the monic pencil.",
+      "hypotheses": "The first k upper bounds become I minus X_j. The negative sum constraint uses I plus the sum. The two interval bounds use I minus and I plus the last coordinate.",
+      "nonvacuity": "Every zero primal tuple is symmetric and each of its pencil blocks is the identity, at every positive order.",
+      "quantifiers": "The primal set is defined for every positive k and each positive matrix order n before any objective is evaluated.",
+      "scope_and_credit": "The original authors fix this simplex and interval in Theorem 5.1 and reuse that pencil in Conjecture 5.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k=1 the simplex vertex signs and interval signs give the four inequalities for the dual of the matrix square.",
+      "clause": "dual-vertices",
+      "conclusion": "The vertex tests give dual membership because every point of the scalar base is a convex combination of the product vertices and the matrix inequality is affine.",
+      "definitions": "An optional vertex equal to none gives all ones. A vertex equal to some j changes just its j-th coefficient to negative k.",
+      "dependencies": "Proposition 2.12(1) characterizes the dual via the whole scalar base. Eqs. (33) and (34) give its diagonal vertex blocks.",
+      "hypotheses": "Y is real symmetric, and each vertex sum with either interval sign is bounded above by the identity in the positive semidefinite order.",
+      "nonvacuity": "The dual zero tuple makes every vertex-and-sign block the identity, so the test applies to a nonempty set at every positive order.",
+      "quantifiers": "Lean tests every optional vertex and both signs for the interval, at the independent matrix order of Y.",
+      "scope_and_credit": "The tests are for the dual free polytope of the paper, the maximal matrix convex set over the scalar polar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive for every k at least one. With k=1 there are precisely two tensor terms and gamma is the square root of two.",
+      "clause": "tensor-objective",
+      "conclusion": "The gamma let uses real division with numerator 2k and denominator k minus one plus the square root of one plus k, as in Eq. (35).",
+      "definitions": "The product row and column indices give the Kronecker entry X_i(a1,b1) times Y_i(a2,b2), and Finset.univ sums over all simplex coordinates and none.",
+      "dependencies": "Eq. (35) uses the coordinatewise sum of Eq. (14). Eq. (31) and the supplied matrices fix its k+1 terms.",
+      "hypotheses": "The component matrices are symmetric in the frozen admissibility predicates, making the Kronecker sum a real symmetric matrix with a largest eigenvalue.",
+      "nonvacuity": "Positive n and m give a nonempty product index and a largest eigenvalue for every admissible symmetric objective matrix.",
+      "quantifiers": "The objective at a pair of positive sizes uses all k+1 matching coordinate pairs for each fixed k.",
+      "scope_and_credit": "The displayed objective is the maximized gamma of the original conjecture. The reciprocal appears in the related compatibility formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar layer remains included. Padding each tuple by zero blocks to a common size and compressing the tensor sum recovers a pair of unequal sizes.",
+      "clause": "all-level-upper-bound",
+      "conclusion": "Positive semidefiniteness of gamma times the identity minus the tensor sum asserts that its largest eigenvalue is at most gamma.",
+      "definitions": "The identity in the positive semidefinite comparison is indexed by Fin n times Fin m, the row and column space of the Kronecker sum.",
+      "dependencies": "Theorem 3.10 relates this all-level bound to containment in the scaled minimal matrix convex set. Lemma 2.20 supplies the realification mechanism.",
+      "hypotheses": "The bound follows in the target only under IsPrimal X and IsDual Y. Both encode exactly the paper’s respective admissibility conditions.",
+      "nonvacuity": "Both zero tuples meet the hypotheses for all positive sizes. The prescribed pair requires equality elsewhere in the same proposition.",
+      "quantifiers": "Lean quantifies over each k at least one, both positive sizes independently and every primal and dual tuple at those sizes.",
+      "scope_and_credit": "The paper explicitly extends beyond Theorem 5.1 on page 31. Its experiments on page 32 concern selected higher levels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no default simplex indices when k=2. When k=1 only the first simplex branch remains and the flip is still the second coordinate.",
+      "clause": "primal-optimizer",
+      "conclusion": "The witness entries match the three displayed X matrices and the prescribed identity at every remaining simplex coordinate.",
+      "definitions": "The diagonal and off-diagonal helpers produce the two printed diagonal sign-and-scale matrices and the interval flip. The default simplex entry is I_2.",
+      "dependencies": "The entries come from the X display in Conjecture 5.2 and the coordinate convention in Eq. (31).",
+      "hypotheses": "For k at least two the first two simplex indices are distinct. The interval coordinate is none and is separate from all simplex indices.",
+      "nonvacuity": "The first two simplex matrices and the remaining identities sum to minus the identity for k at least two. The flip has eigenvalues plus and minus one.",
+      "quantifiers": "For every k at least two the prescribed primal tuple is of matrix order two and covers every simplex coordinate and the interval coordinate.",
+      "scope_and_credit": "The named optimizer is an explicit part of the authors’ conjecture on page 31. Feasibility is required in the final conjuncts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=2 there are no remaining simplex coordinates. The k=1 branch scales the diagonal sign by the reciprocal square root of two.",
+      "clause": "dual-optimizer",
+      "conclusion": "The Lean entries agree with the printed Y pair of diagonal matrices, the off-diagonal interval matrix, and the zeros on the other coordinates.",
+      "definitions": "The first two diagonal entries use a and b in opposite order. The interval entry is off-diagonal with coefficient gamma divided by two, which equals c.",
+      "dependencies": "The variables t, a, b and c are abbreviations for the coefficients in the Y display of Conjecture 5.2, page 31.",
+      "hypotheses": "The square-root denominator for a and b is positive. The two specified simplex indices and the interval index are distinct when k is at least two.",
+      "nonvacuity": "The coefficients are finite in the stated k range and the tuple is constructed explicitly. The target requires it to satisfy every dual vertex test.",
+      "quantifiers": "For every k at least two the displayed dual tuple specifies every coordinate at matrix order two.",
+      "scope_and_credit": "The authors prescribe the dual matrices as part of the order-two witness, independent of the universal upper-bound obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the printed second and last labels collide. In the formal tuple some 0 is the diagonal sign and none is the flip, giving the two distinct coordinates.",
+      "clause": "matrix-square-boundary",
+      "conclusion": "The proposed value is the square root of two and the order-two pair has this eigenvalue on the vector supported on the two matching basis indices.",
+      "definitions": "The square base has two interval coordinates. The displayed diagonal sign and flip are paired with their multiples by one over the square root of two.",
+      "dependencies": "The range starts in the introduction on page 4. Proposition 2.18(6)–(7) and Theorem 6.3 locate the known two-dichotomic value.",
+      "hypotheses": "Both primal matrices are symmetric involutions. They anticommute, so each two-sign dual sum squares to the identity when scaled by the reciprocal square root of two.",
+      "nonvacuity": "The displayed pair is feasible and the sum of the two matching tensor basis vectors is nonzero, so the boundary attainment has a genuine witness.",
+      "quantifiers": "The outer quantifier includes k=1, so the all-level comparison still ranges over arbitrary positive n and m in the two-coordinate case.",
+      "scope_and_credit": "The Pauli pair is the explicit boundary convention in the frozen problem. Page 31 supplies the three-coordinate prescription used for k at least two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same action and nonzero-vector condition apply to the two-coordinate boundary witness and the displayed witness family for k at least two.",
+      "clause": "level-two-attainment",
+      "conclusion": "The eigenvector equation shows that gamma is realized by the pair. The universal upper bound makes gamma its largest eigenvalue and the attained global maximum.",
+      "definitions": "Matrix.mulVec is left matrix action on the vector indexed by Fin 2 times Fin 2. The right side multiplies every entry by gamma.",
+      "dependencies": "The spectral order of symmetric matrices gives the upper half of the equality, while the eigenvector equation supplies its lower half.",
+      "hypotheses": "IsPrimal and IsDual separately require feasibility of the fixed witnesses. The condition v distinct from zero gives a genuine eigenvector.",
+      "nonvacuity": "In the displayed tensor basis the sum of the two matching basis vectors is nonzero. For the printed pair the diagonal on those entries and the coupling between them both equal c, so this vector has eigenvalue 2c.",
+      "quantifiers": "For each allowed k the proposition requires the fixed pair at sizes n=m=2 and existentially quantifies one eigenvector of the four-dimensional tensor sum.",
+      "scope_and_credit": "Page 31 explicitly identifies the displayed pair as achieving the maximum. The authors give the corresponding level-two lower bound before Conjecture 5.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f24e6bc45161f500522ce92042f033fb7e543621b4b409457b172845f68d0872",
+  "repository": "lean4human/L4H-20261210-204526-0BBE-BluhmFreeSimplexMatrixIntervalInclusionConstant",
+  "reviewer_operation": "site-review-Ss0k729yxmUr-DJURQ_Ch_ywwRU2jAkadC-OfuJBVUA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 5.2 on page 31 contains the all-level maximum and its attainment by a prescribed order-two pair. The frozen README and Target cover the primal pencil, the dual vertex inequalities, the full tensor objective, the universal upper bound, both witness tuples and a nonzero eigenvector at equality. Eq. (31) fixes the k+1 coordinates. The boundary described on page 4 has two coordinates, and the frozen statement gives its explicit matrix-square witness. The positivity and equality are stated in the direction of the original conjecture.",
+  "source_digest": "3dab1b45c564a1b852209abafff588d4960d423682b9bf9aec433d189c1af1f0",
+  "target_id": "proposition"
+}
